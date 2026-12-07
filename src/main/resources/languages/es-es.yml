@@ -43,7 +43,7 @@ admin-whitelist-already-enabled: "<#C70000>¡La whitelist de administradores ya 
 admin-whitelist-disabled: "<#63c74d>¡La whitelist de administradores ha sido desactivada exitosamente!"
 admin-whitelist-already-disabled: "<#C70000>¡La whitelist de administradores ya está desactivada!"
 
-# Mensajes de Discord Webhook
+# Mensajes de logs de Discord
 add:
   title: "Jugador añadido a la whitelist"
   description: "Jugador: {player}"
@@ -66,3 +66,66 @@ admin-whitelist-disable:
   title: "Whitelist de administradores desactivada"
   description: "La whitelist de administradores ha sido desactivada."
 
+# Mensaje de expulsión con el código de vinculación (discord-bot.link-verification)
+link-kick-message: "<#C70000>¡No estás en la whitelist!<newline><#ff6e6e>Usa <color:#C70000>/link {code}</color> en nuestro Discord para vincular tu cuenta.<newline><gray>Este código caduca en 10 minutos."
+
+# Mensajes del bot de Discord
+discord-bot:
+  command:
+    link:
+      description: "Vincula tu cuenta de Discord a tu cuenta de Minecraft"
+      option-pseudo: "Tu nombre de Minecraft"
+      option-code: "El código recibido al intentar unirte al servidor"
+    admin-unlink:
+      description: "Elimina un usuario vinculado"
+      option-user: "El usuario a desvincular"
+    admin-add-to-whitelist:
+      description: "Mueve todos los usuarios a la whitelist"
+    unlink:
+      description: "Desvincula tu cuenta de Discord de tu cuenta de Minecraft"
+    whitelist:
+      description: "Gestiona la whitelist del servidor"
+      add-description: "Añade un jugador a la whitelist"
+      remove-description: "Elimina un jugador de la whitelist"
+      list-description: "Muestra los jugadores de la whitelist"
+      option-player: "El nombre de Minecraft del jugador"
+  error:
+    title: "⚠️ Error"
+    guild-only: "Este comando debe ejecutarse en un servidor de Discord."
+    role-missing: "Debes tener el rol {role} para usar este comando."
+    provide-minecraft: "Por favor, indica un nombre de Minecraft."
+    provide-user: "Por favor, especifica un usuario."
+    minecraft-already-used: "La cuenta de Minecraft `{minecraft}` ya está vinculada a una cuenta de Discord."
+    minecraft-not-found: "Error al obtener el nombre de Minecraft: el nombre no existe."
+    invalid-code: "Este código no es válido o ha caducado. Intenta unirte al servidor para recibir uno nuevo."
+    save-failed-title: "❌ Error"
+    save-failed-description: "Ocurrió un error al guardar."
+  link:
+    already-linked-title: "⚠️ Ya vinculado"
+    already-linked-description: "Ya vinculaste el nombre de Minecraft `{minecraft}` a tu cuenta de Discord.\nContacta a un admin para modificarlo."
+    success-title: "✅ Éxito"
+    success-description: "¡Registro completado!\n**Nombre de Discord**: {discordName}\n**ID de Discord**: `{discordId}`\n**Nombre de Minecraft**: `{minecraft}`\n**UUID de Minecraft**: `{uuid}`"
+  admin-unlink:
+    success-title: "✅ Éxito"
+    success-description: "El usuario {userName} ha sido eliminado."
+    not-found: "No se encontró ningún nombre de Minecraft para el usuario {userName}."
+    permission: "Debes ser administrador para usar este comando."
+  unlink:
+    success-title: "✅ Éxito"
+    success-description: "Tu cuenta de Discord ya no está vinculada a `{minecraft}`."
+    not-linked: "Tu cuenta de Discord no está vinculada a ninguna cuenta de Minecraft."
+  admin-add-to-whitelist:
+    success-title: "✅ Éxito"
+    success-description: "Todos los usuarios han sido añadidos a la whitelist."
+    no-users: "No se encontraron usuarios en la base de datos."
+    permission: "Debes ser administrador para usar este comando."
+  whitelist:
+    success-title: "✅ Éxito"
+    add-success: "El jugador `{player}` ha sido añadido a la whitelist."
+    already-whitelisted: "El jugador `{player}` ya está en la whitelist."
+    remove-success: "El jugador `{player}` ha sido eliminado de la whitelist."
+    not-whitelisted: "El jugador `{player}` no está en la whitelist."
+    player-not-found: "El jugador `{player}` no existe."
+    list-title: "📋 Whitelist"
+    list-empty: "No hay jugadores en la whitelist."
+    permission: "Debes ser administrador para usar este comando."

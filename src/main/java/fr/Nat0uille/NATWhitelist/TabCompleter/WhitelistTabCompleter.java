@@ -14,7 +14,7 @@ import org.bukkit.entity.Player;
 
 public class WhitelistTabCompleter implements TabCompleter {
     private final WhitelistManager whitelist;
-    private List<String> cachedPlayers = new ArrayList<>();
+    private volatile List<String> cachedPlayers = new ArrayList<>();
 
     public WhitelistTabCompleter(WhitelistManager whitelist) {
         this.whitelist = whitelist;
@@ -27,7 +27,6 @@ public class WhitelistTabCompleter implements TabCompleter {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        updateCache();
         if (args.length == 1) {
             return Arrays.asList("add", "remove", "list", "on", "off", "admin", "removeoffline", "enable", "disable", "reload", "help", "addallonlineplayer");
         }

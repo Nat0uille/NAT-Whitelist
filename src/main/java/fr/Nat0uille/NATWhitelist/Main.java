@@ -1,6 +1,8 @@
 package fr.Nat0uille.NATWhitelist;
 
 import fr.Nat0uille.NATWhitelist.Commands.*;
+import fr.Nat0uille.NATWhitelist.Discord.DiscordBot;
+import fr.Nat0uille.NATWhitelist.Discord.LinkCodeManager;
 import fr.Nat0uille.NATWhitelist.TabCompleter.*;
 import fr.Nat0uille.NATWhitelist.Listeners.*;
 import org.bukkit.Bukkit;
@@ -18,6 +20,10 @@ public final class Main extends JavaPlugin {
     private FileConfiguration langConfig;
 
     private DatabaseManager dbManager;
+    private WhitelistManager whitelistManager;
+    private WhitelistHandler whitelistHandler;
+    private final LinkCodeManager linkCodeManager = new LinkCodeManager();
+    private DiscordBot discordBot;
 
     @Override
     public void onEnable() {
@@ -69,8 +75,8 @@ public final class Main extends JavaPlugin {
 
         dbManager.execute("CREATE TABLE IF NOT EXISTS nat_whitelist (player_name VARCHAR(16) PRIMARY KEY, uuid VARCHAR(36))");
 
-        WhitelistManager whitelistManager = new WhitelistManager(dbManager, playerName -> Bukkit.getPlayer(playerName) != null);
-        WhitelistHandler whitelistHandler = new WhitelistHandler(this, whitelistManager);
+        whitelistManager = new WhitelistManager(dbManager, playerName -> Bukkit.getPlayer(playerName) != null);
+        whitelistHandler = new WhitelistHandler(this, whitelistManager);
 
         getServer().getPluginManager().registerEvents(new PlayerListener(this, whitelistManager, whitelistHandler), this);
 
@@ -79,8 +85,9 @@ public final class Main extends JavaPlugin {
         getCommand("whitelist").setExecutor(new WhitelistCommand(this, whitelistManager, whitelistHandler));
         getCommand("whitelist").setTabCompleter(tabCompleter);
 
-        Bukkit.getScheduler().runTaskTimer(this, tabCompleter::updateCache, 0L, 20L);
+        Bukkit.getScheduler().runTaskTimerAsynchronously(this, tabCompleter::updateCache, 0L, 20L);
 
+        startDiscordBot();
 
         checkVersion = new CheckVersion();
         CheckVersion.startVersionCheck(this, checkVersion);
@@ -89,10 +96,49 @@ public final class Main extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (discordBot != null) {
+            discordBot.disconnect();
+        }
         if (dbManager != null) {
             dbManager.disconnect();
         }
         getServer().getServicesManager().unregister(this);
+    }
+
+    public void restartDiscordBot() {
+        if (discordBot != null) {
+            discordBot.disconnect();
+            discordBot = null;
+        }
+        startDiscordBot();
+    }
+
+    private void startDiscordBot() {
+        if (!getConfig().getBoolean("discord-bot.enabled")) {
+            return;
+        }
+
+        String token = getConfig().getString("discord-bot.token", "");
+        if (token == null || token.isBlank()) {
+            getLogger().severe("Discord bot token not found! Please set discord-bot.token in the config.yml file!");
+            return;
+        }
+
+        dbManager.execute("CREATE TABLE IF NOT EXISTS nat_whitelist_discordaddon (id_discord BIGINT PRIMARY KEY, minecraft_name VARCHAR(255) NOT NULL, minecraft_uuid VARCHAR(255) NOT NULL)");
+
+        discordBot = new DiscordBot(this, dbManager, whitelistManager, whitelistHandler, linkCodeManager);
+        if (!discordBot.connect(token)) {
+            getLogger().severe("Unable to connect to the Discord bot!");
+            discordBot = null;
+        }
+    }
+
+    public DiscordBot getDiscordBot() {
+        return discordBot;
+    }
+
+    public LinkCodeManager getLinkCodeManager() {
+        return linkCodeManager;
     }
 
     public CheckVersion getCheckVersion() {

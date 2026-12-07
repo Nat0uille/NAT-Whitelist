@@ -9,7 +9,7 @@
 #######################################################################################################
 
 # Version of the config file.
-config-version: 2.2
+config-version: 2.4
 
 # Language of the plugin (en-us / fr-fr)
 lang: en-us
@@ -34,8 +34,34 @@ kick-not-whitelisted-players: true
 # regardless of the normal whitelist state. Useful to let admins in before opening the server to whitelisted players.
 admin-whitelist-enabled: false
 
-# Discord webhook URL. If "none" is specified, the plugin will not send messages to Discord.
-discord-webhook-url: none
+discord-bot:
+  # If true, the Discord bot is started (slash commands /link, /admin_unlink, /admin_add_to_whitelist).
+  enabled: false
+  # Discord bot token of your bot
+  token: ""
+  # Require a specific role to use the /link command
+  role-required: false
+  # Discord role ID (only used if role-required is true)
+  role-id: ""
+  # Discord channel ID where the bot sends the whitelist logs. Leave empty to disable the logs.
+  log-channel-id: ""
+  # If true, a player who is not whitelisted gets a code when trying to join the server,
+  # and must use /link <code> on Discord to link their account and be whitelisted.
+  # If false, /link takes the Minecraft username directly (no ownership check).
+  link-verification: false
+  # Discord role ID given to linked members. Leave empty to disable.
+  linked-role-id: ""
+  # If true, unlinking a member (/admin_unlink, /unlink, leaving the Discord server) also removes them from the whitelist.
+  unlink-removes-from-whitelist: true
+  # If true, a member who leaves the Discord server is automatically unlinked.
+  # Requires "Server Members Intent" to be enabled for your bot in the Discord developer portal.
+  unlink-on-leave: false
+  # If true, members can unlink their own account with /unlink.
+  self-unlink: true
+  # If true, Discord administrators can use /whitelist add, /whitelist remove and /whitelist list.
+  admin-commands: true
+  # Discord bot status. Placeholders: {online} (online players), {max} (max players)
+  status: "{online}/{max} players online"
 
 # If true, the plugin will automatically download the latest version from Modrinth when an update is available.
 # The update will be applied on the next server restart.

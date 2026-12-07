@@ -43,7 +43,7 @@ admin-whitelist-already-enabled: "<#C70000>La whitelist admin est déjà activé
 admin-whitelist-disabled: "<#63c74d>La whitelist admin a été désactivée avec succès !"
 admin-whitelist-already-disabled: "<#C70000>La whitelist admin est déjà désactivée !"
 
-# Messages Discord Webhook
+# Messages des logs Discord
 add:
   title: "Joueur ajouté à la whitelist"
   description: "Joueur : {player}"
@@ -65,3 +65,68 @@ admin-whitelist-enable:
 admin-whitelist-disable:
   title: "Whitelist admin désactivée"
   description: "La whitelist admin a été désactivée."
+
+
+# Message de kick avec le code de liaison (discord-bot.link-verification)
+link-kick-message: "<#C70000>Vous n'êtes pas dans la whitelist !<newline><#ff6e6e>Utilisez <color:#C70000>/link {code}</color> sur notre Discord pour lier votre compte.<newline><gray>Ce code expire dans 10 minutes."
+
+# Messages du bot Discord
+discord-bot:
+  command:
+    link:
+      description: "Relie ton compte Discord à ton compte Minecraft"
+      option-pseudo: "Ton pseudo Minecraft"
+      option-code: "Le code reçu en essayant de te connecter au serveur"
+    admin-unlink:
+      description: "Supprime un utilisateur relié"
+      option-user: "L'utilisateur à délier"
+    admin-add-to-whitelist:
+      description: "Déplace tous les utilisateurs vers la whitelist"
+    unlink:
+      description: "Délie ton compte Discord de ton compte Minecraft"
+    whitelist:
+      description: "Gère la whitelist du serveur"
+      add-description: "Ajoute un joueur à la whitelist"
+      remove-description: "Retire un joueur de la whitelist"
+      list-description: "Affiche les joueurs de la whitelist"
+      option-player: "Le pseudo Minecraft du joueur"
+  error:
+    title: "⚠️ Erreur"
+    guild-only: "Cette commande doit être exécutée dans un serveur Discord."
+    role-missing: "Tu dois avoir le rôle {role} pour utiliser cette commande."
+    provide-minecraft: "Veuillez fournir un pseudo Minecraft."
+    provide-user: "Veuillez spécifier un utilisateur."
+    minecraft-already-used: "Le compte Minecraft `{minecraft}` est déjà lié à un compte Discord."
+    minecraft-not-found: "Erreur lors de la récupération du pseudo Minecraft : Ton pseudo n'existe pas"
+    invalid-code: "Ce code est invalide ou a expiré. Essaie de te connecter au serveur pour en recevoir un nouveau."
+    save-failed-title: "❌ Erreur"
+    save-failed-description: "Une erreur est survenue lors de l'enregistrement."
+  link:
+    already-linked-title: "⚠️ Déjà lié"
+    already-linked-description: "Tu as déjà lié ton pseudo Minecraft `{minecraft}` à ton compte Discord.\nContacte un admin pour modifier."
+    success-title: "✅ Succès"
+    success-description: "Enregistrement effectué !\n**Pseudo Discord**: {discordName}\n**ID Discord**: `{discordId}`\n**Pseudo Minecraft**: `{minecraft}`\n**UUID Minecraft**: `{uuid}`"
+  admin-unlink:
+    success-title: "✅ Succès"
+    success-description: "L'utilisateur {userName} a été supprimé."
+    not-found: "Aucun pseudo Minecraft trouvé pour l'utilisateur {userName}."
+    permission: "Vous devez être administrateur pour utiliser cette commande."
+  unlink:
+    success-title: "✅ Succès"
+    success-description: "Ton compte Discord n'est plus lié à `{minecraft}`."
+    not-linked: "Ton compte Discord n'est lié à aucun compte Minecraft."
+  admin-add-to-whitelist:
+    success-title: "✅ Succès"
+    success-description: "Tous les utilisateurs ont été ajoutés à la whitelist."
+    no-users: "Aucun utilisateur trouvé dans la base de données."
+    permission: "Vous devez être administrateur pour utiliser cette commande."
+  whitelist:
+    success-title: "✅ Succès"
+    add-success: "Le joueur `{player}` a été ajouté à la whitelist."
+    already-whitelisted: "Le joueur `{player}` est déjà dans la whitelist."
+    remove-success: "Le joueur `{player}` a été retiré de la whitelist."
+    not-whitelisted: "Le joueur `{player}` n'est pas dans la whitelist."
+    player-not-found: "Le joueur `{player}` n'existe pas."
+    list-title: "📋 Whitelist"
+    list-empty: "Il n'y a aucun joueur dans la whitelist."
+    permission: "Vous devez être administrateur pour utiliser cette commande."

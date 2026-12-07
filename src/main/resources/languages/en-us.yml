@@ -43,7 +43,7 @@ admin-whitelist-already-enabled: "<#C70000>Admin-only whitelist is already enabl
 admin-whitelist-disabled: "<#63c74d>Admin-only whitelist has been disabled successfully!"
 admin-whitelist-already-disabled: "<#C70000>Admin-only whitelist is already disabled!"
 
-# Discord Webhook messages
+# Discord log messages
 add:
   title: "Player added to the whitelist"
   description: "Player: {player}"
@@ -65,3 +65,67 @@ admin-whitelist-enable:
 admin-whitelist-disable:
   title: "Admin-only whitelist disabled"
   description: "The admin-only whitelist has been disabled."
+
+# Kick message with the link code (discord-bot.link-verification)
+link-kick-message: "<#C70000>You are not on the whitelist!<newline><#ff6e6e>Use <color:#C70000>/link {code}</color> on our Discord to link your account.<newline><gray>This code expires in 10 minutes."
+
+# Discord bot messages
+discord-bot:
+  command:
+    link:
+      description: "Link your Discord account to your Minecraft account"
+      option-pseudo: "Your Minecraft username"
+      option-code: "The code you received when trying to join the server"
+    admin-unlink:
+      description: "Remove a linked user"
+      option-user: "The user to unlink"
+    admin-add-to-whitelist:
+      description: "Move all users to the whitelist"
+    unlink:
+      description: "Unlink your Discord account from your Minecraft account"
+    whitelist:
+      description: "Manage the server whitelist"
+      add-description: "Add a player to the whitelist"
+      remove-description: "Remove a player from the whitelist"
+      list-description: "Show the whitelisted players"
+      option-player: "The player's Minecraft username"
+  error:
+    title: "⚠️ Error"
+    guild-only: "This command must be executed in a Discord server."
+    role-missing: "You must have the role {role} to use this command."
+    provide-minecraft: "Please provide a Minecraft username."
+    provide-user: "Please specify a user."
+    minecraft-already-used: "The Minecraft account `{minecraft}` is already linked to a Discord account."
+    minecraft-not-found: "Error retrieving the Minecraft username: The username does not exist."
+    invalid-code: "This code is invalid or has expired. Try to join the server to get a new one."
+    save-failed-title: "❌ Error"
+    save-failed-description: "An error occurred while saving."
+  link:
+    already-linked-title: "⚠️ Already linked"
+    already-linked-description: "You already linked Minecraft username `{minecraft}` to your Discord account.\nContact an admin to modify."
+    success-title: "✅ Success"
+    success-description: "Registration complete!\n**Discord Name**: {discordName}\n**Discord ID**: `{discordId}`\n**Minecraft Username**: `{minecraft}`\n**Minecraft UUID**: `{uuid}`"
+  admin-unlink:
+    success-title: "✅ Success"
+    success-description: "User {userName} has been removed."
+    not-found: "No Minecraft username found for user {userName}."
+    permission: "You must be an administrator to use this command."
+  unlink:
+    success-title: "✅ Success"
+    success-description: "Your Discord account is no longer linked to `{minecraft}`."
+    not-linked: "Your Discord account is not linked to any Minecraft account."
+  admin-add-to-whitelist:
+    success-title: "✅ Success"
+    success-description: "All users have been added to the whitelist."
+    no-users: "No users found in the database."
+    permission: "You must be an administrator to use this command."
+  whitelist:
+    success-title: "✅ Success"
+    add-success: "Player `{player}` has been added to the whitelist."
+    already-whitelisted: "Player `{player}` is already on the whitelist."
+    remove-success: "Player `{player}` has been removed from the whitelist."
+    not-whitelisted: "Player `{player}` is not on the whitelist."
+    player-not-found: "Player `{player}` does not exist."
+    list-title: "📋 Whitelist"
+    list-empty: "There are no players on the whitelist."
+    permission: "You must be an administrator to use this command."
