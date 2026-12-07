@@ -20,7 +20,7 @@ dependencies {
     // Downloaded by Paper at runtime via plugin.yml libraries
     compileOnly 'com.h2database:h2:2.5.250'
     compileOnly 'com.mysql:mysql-connector-j:9.7.0'
-    compileOnly 'org.mariadb.jdbc:mariadb-java-client:3.5.9'
+    compileOnly 'org.mariadb.jdbc:mariadb-java-client:3.5.10'
     compileOnly 'com.zaxxer:HikariCP:7.1.0'
 
     compileOnly("io.papermc.paper:paper-api:26.3-rc-3.build.1-alpha")
